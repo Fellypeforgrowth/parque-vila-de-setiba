@@ -1,0 +1,26 @@
+# Parque Vila de Setiba — Roseno Imóveis
+# Cache estático + security headers para Apache/LiteSpeed (Hostinger)
+
+Options -Indexes
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Cache longo para assets estáticos
+  <FilesMatch "\.(jpg|jpeg|png|svg|webp|ico|gif)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # HTML sem cache
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Servir index.html como default (já é padrão no Apache, mas garantia)
+DirectoryIndex index.html

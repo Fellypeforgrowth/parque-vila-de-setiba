@@ -1,0 +1,13 @@
+{
+  "name": "Parque Vila de Setiba",
+  "short_name": "Vila de Setiba",
+  "description": "Lançamento Parque Vila de Setiba — Morada de Laranjeiras",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1A0F",
+  "theme_color": "#0A1A0F",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
